@@ -8,13 +8,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --ink: #08090c;
-            --off-white: #f2ede8;
-            --cream: #e8e1d6;
+            --ink: #0f1114;
+            --off-white: #ffffff;
+            --cream: #f5f0eb;
             --blue: #2563a8;
-            --blue-light: #4a90e2;
-            --muted: #8a8a8a;
-            --border: rgba(255,255,255,0.1);
+            --blue-light: #3b82e0;
+            --muted: #6b7280;
+            --border: rgba(0,0,0,0.1);
+            --bg: #ffffff;
+            --bg-alt: #f7f7f5;
+            --bg-dark: #111318;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,8 +25,8 @@
         html { scroll-behavior: smooth; }
 
         body {
-            background: var(--ink);
-            color: var(--off-white);
+            background: var(--bg);
+            color: var(--ink);
             font-family: 'Barlow', sans-serif;
             overflow-x: hidden;
             cursor: none;
@@ -32,7 +35,7 @@
         /* Custom cursor */
         .cursor {
             width: 8px; height: 8px;
-            background: var(--off-white);
+            background: var(--ink);
             border-radius: 50%;
             position: fixed; top: 0; left: 0;
             pointer-events: none; z-index: 9999;
@@ -40,7 +43,7 @@
         }
         .cursor-ring {
             width: 36px; height: 36px;
-            border: 1px solid rgba(242,237,232,0.4);
+            border: 1px solid rgba(15,17,20,0.3);
             border-radius: 50%;
             position: fixed; top: 0; left: 0;
             pointer-events: none; z-index: 9998;
@@ -55,7 +58,9 @@
             padding: 28px 60px;
             position: fixed; top: 0; left: 0; right: 0;
             z-index: 100;
-            background: linear-gradient(to bottom, rgba(8,9,12,0.9), transparent);
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
         }
 
         .logo {
@@ -63,7 +68,7 @@
             font-size: 1.3rem;
             font-weight: 700;
             letter-spacing: 6px;
-            color: var(--off-white);
+            color: var(--ink);
         }
 
         nav ul {
@@ -74,19 +79,19 @@
         }
 
         nav a {
-            color: rgba(242,237,232,0.65);
+            color: rgba(15,17,20,0.5);
             text-decoration: none;
             font-size: 0.78rem;
             letter-spacing: 2px;
             text-transform: uppercase;
             transition: color 0.3s;
         }
-        nav a:hover { color: var(--off-white); }
+        nav a:hover { color: var(--ink); }
 
         .btn-nav {
-            background: transparent;
-            color: var(--off-white);
-            border: 1px solid rgba(242,237,232,0.4);
+            background: var(--ink);
+            color: #fff;
+            border: none;
             padding: 9px 24px;
             font-family: 'Barlow Condensed', sans-serif;
             font-size: 0.75rem;
@@ -94,11 +99,10 @@
             letter-spacing: 3px;
             text-transform: uppercase;
             cursor: none;
-            transition: background 0.3s, border-color 0.3s;
+            transition: background 0.3s;
         }
         .btn-nav:hover {
-            background: var(--off-white);
-            color: var(--ink);
+            background: var(--blue);
         }
 
         /* ── HERO ── */
